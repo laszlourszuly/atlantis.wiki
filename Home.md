@@ -1,1 +1,1 @@
-Welcome to the atlantis wiki!
+This tool will aid you when you need exact control over your Android HTTP requests and especially what they return. Use cases may vary but testing is one. Also this tool would keep you "unblocked" during the early stages of development if your backend isn't really operational yet.
