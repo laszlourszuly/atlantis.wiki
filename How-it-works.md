@@ -1,3 +1,0 @@
-The Atlantis library holds a minimal web server which is started and stopped at will by the target implementation. The web server is configurable to take command over a certain domain (often localhost or alike) and serve pre-configured responses to certain end points.
-
-The configuration is a JSON based file, placed as an asset in the app. Alltogether, this library and its corresponding configuration, can easily be placed in a separate build type or flavor, keeping it isolated from your production code still easily at hand when needed.
