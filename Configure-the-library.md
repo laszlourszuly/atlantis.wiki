@@ -27,7 +27,7 @@ A full example could look something like this:
 }
 ```
 
-When the tool detects a network request, it starts looking for corresponding request definitions in your configuration file. It will look for a matching:
+When the tool detects a network request, it starts looking for corresponding request definitions in your configuration file. It will look for matching:
 
 * **method**, ignoring case ("GET" == "get")
 
@@ -37,7 +37,7 @@ When the tool detects a network request, it starts looking for corresponding req
 
  * **query** exactly-ish, as the query parameters (keys and corresponding values) must be exactly the same, but the order of appearance is ignored, meaning that the detected query could look either like `/path/to/resource?abc=yes&xyz=no` or `/path/to/resource?xyz=no&abc=yes` in order produce a match.
 
-* **headers** exactly-ish. The detected request can have more headers than what is configured in the JSON structure, as long as all defined headers are present.
+* **headers** exactly-ish. The detected request can have more headers than what is configured in the JSON structure, as long as all configured headers (`Content-Type: text/plain` and `X-Request: custom` in our example) are present.
 
 When all above criteria are met, the detected request is considered to have a match in your configuration file and the first configured response is returned by the tool. If no response exists or no matching request has been configured, the tool defaults to a "404 Not found" response or a "500 Internal error" response, would an unexpected exception take place.
 
