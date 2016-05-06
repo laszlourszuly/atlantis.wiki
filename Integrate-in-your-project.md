@@ -11,14 +11,14 @@ dependencies {
 You "activate" Atlantis by calling a static `start()` method, like so:
 
 ```java
-mServer = Atlantis.start(context, configAssetName, successCallback, errorCallback);
+mServer = Atlantis.start(context, configAsset, successCallback, errorCallback);
 ```
 
 This will return an Atlantis instance object to you, which you can use for further analysis of served responses and to stop the Atlantis server.
 
 * The **`context`** is used for reading asset files, including the configuration JSON asset. Atlantis will hold on to this context during it's entire life time in order to be able to serve your configured assets. Be careful how you reference the returned instance object, and which context you feed it with, to avoid memory leaks. You can read more on Android and memory leaks in [this](http://android-developers.blogspot.se/2009/01/avoiding-memory-leaks.html) still highly relevant blog post by Romain Guy.
 
-* The **`configAssetName`** is the path to the Atlantis configuration JSON file, relative to the `assets` folder. For details see the [configuration Wiki page](https://github.com/echsylon/atlantis/wiki/Configure-the-library).
+* The **`configAsset`** is the path to the Atlantis configuration JSON file, relative to the `assets` folder. For details see the [configuration Wiki page](https://github.com/echsylon/atlantis/wiki/Configure-the-library).
 
 * The **`successCallback`** and **`errorCallback`** are your (optional) callback implementations. Atlantis will notify you about success or failures during the startup process through these channels. Any runtime issues are delivered as `4xx` or `5xx` network responses.
 
