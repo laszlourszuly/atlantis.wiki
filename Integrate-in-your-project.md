@@ -49,6 +49,6 @@ Stack<Request> history = mServer.getCapturedRequests();
 assertThat(history.size(), is(1));
 ```
 
-Atlantis will keep the captured history stack until you start a new session or you manually clear it by calling the `clearCapturedHistory()` method.
+Atlantis will keep the captured history stack until you start a new session or you manually clear it by calling the `clearCapturedRequests()` method.
 
 And that's about it! You're ready to go!
