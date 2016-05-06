@@ -34,7 +34,7 @@ When Atlantis detects a network request, it starts looking for corresponding req
 
 When looking for a matching request configuration, Atlantis will consider these aspects:
 
-* **`method`** as in HTTP request method ("GET", "POST", ...). This field is mandatory in your configuration file. If you omit it, Atlantis will understand it as a request with explicitly no method which no self respecting HTTP client in the world would allow (most would default to "GET", which wouldn't match your configuration). 
+* **`method`** as in HTTP request method ("GET", "POST", ...). This field is mandatory in your configuration file. If you omit it, Atlantis will understand it as a request with explicitly no method, which no self respecting HTTP client in the world would allow (most would default to "GET", which wouldn't match your configuration). 
 
 * **`url`** is also mandatory and partially matched according to:
 
