@@ -2,24 +2,53 @@ The Atlantis library is made available through JCenter, which is the default rep
 
 ```groovy
 dependencies {
-    compile 'com.echsylon.atlantis:atlantis:1.0.1'
+    compile 'com.echsylon.atlantis:atlantis:1.1.0'
 }
 ```
 
-You activate and de-activate the tool by calling a static `start()` or `shutdown()` methods, like so:
+#### Starting Atlantis
+
+You "activate" Atlantis by calling a static `start()` method, like so:
 
 ```java
-Atlantis.start(context, host, port, configAsset, successCallback, errorCallback);
+mServer = Atlantis.start(context, configAssetName, successCallback, errorCallback);
 ```
 
-* The **`context`** is only used to read the content of the `configAsset` asset. Atlantis will not hold a long lasting reference to it.
+This will return an Atlantis instance object to you, which you can use for further analysis of served responses and to stop the Atlantis server.
 
-* The **`host`** is the exact host name and nothing else (the `localhost` part in `"http://localhost/whatever/path?with=query"`). Failing to give a proper host name will produce runtime exceptions.
+* The **`context`** is used for reading asset files, including the configuration JSON asset. Atlantis will hold on to this context during it's entire life time in order to be able to serve your configured assets. Be careful how you reference the returned instance object, and which context you feed it with, to avoid memory leaks. You can read more on Android and memory leaks in [this](http://android-developers.blogspot.se/2009/01/avoiding-memory-leaks.html) still highly relevant blog post by Romain Guy.
 
-* The range for valid **`port`** numbers is between 0 and 65535 inclusive.
+* The **`configAssetName`** is the path to the Atlantis configuration JSON file, relative to the `assets` folder. For details see the [configuration Wiki page](https://github.com/echsylon/atlantis/wiki/Configure-the-library).
 
-* The **`configAsset`** is the path to the Atlantis configuration JSON file, relative to the `assets` folder. For details see the [configuration Wiki page](https://github.com/echsylon/atlantis/wiki/Configure-the-library).
+* The **`successCallback`** and **`errorCallback`** are your (optional) callback implementations. Atlantis will notify you about success or failures during the startup process through these channels. Any runtime issues are delivered as `4xx` or `5xx` network responses.
 
-* The **`successCallback`** and **`errorCallback`** are your (optional) callback implementations. Atlantis will notify you about success or any failures during the startup process through these channels. Any runtime issues are delivered as `4xx` or `5xx` network responses.
+#### Analyzing runtime activity
 
-And that's it! You're ready to go!
+You can start and stop capturing sessions in Atlantis. When in a capturing session, Atlantis will keep a history stack of served requests. You can then analyze this stack in order to verify the network behavior of your own code in automated test cases.
+
+You use capturing sessions like so:
+
+```java
+mServer.startCapturing();
+
+// Perform your network requests as your app normally does,
+// maybe through Volley, or HttpURLConnection or any other
+// HTTP client.
+URL url = new URL("http://localhost:8080/path");
+HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+connection.getResponseCode();
+
+// Stop capturing to prevent distorting of your test data
+// Note that Atlantis will keep the history stack until
+// you start a new capturing session.
+mServer.stopCapturing();
+Stack<Request> history = mServer.getCapturedRequests();
+
+// Verify the history content according to your use case
+// be it test code or actual implementation.
+assertThat(history.size(), is(1));
+```
+
+Atlantis will keep the captured history stack until you start a new session or you manually clear it by calling the `clearCapturedHistory()` method.
+
+And that's about it! You're ready to go!
