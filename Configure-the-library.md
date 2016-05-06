@@ -28,7 +28,7 @@ A full example could look something like this:
 }
 ```
 
-When Atlantis detects a network request, it will start looking for any matching request definitions in your configuration file and if found one, it will return a corresponding response. 
+When Atlantis detects a network request targeting the `http://localhost:8080` domain, it will start looking for any matching request definitions in your configuration file and if found one, it will return a corresponding response. 
 
 #### Request configuration
 
