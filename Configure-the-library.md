@@ -6,7 +6,7 @@ A full example could look something like this:
 {
     "requests": [{
         "headers": "Content-Type: text/plain\nX-Request: custom\n",
-        "url": "http://localhost:8080/path/to/resource?abc=yes&xyz=no",
+        "url": "http://localhost:8080/path/to/resource?abc=yes&xyz=no#my-phunny-fragment",
         "method": "GET",
         "responses": [{
             "responseCode": {
@@ -21,24 +21,53 @@ A full example could look something like this:
                 "value": "value2"
             }],
             "mime": "application/json",
-            "text": "{\"attr\": \"value\"}"
+            "text": "{\"attr\": \"value\"}",
+            "asset": "mySong.mp3"
         }]
     }]
 }
 ```
 
-When the tool detects a network request, it starts looking for corresponding request definitions in your configuration file. It will look for matching:
+When Atlantis detects a network request, it starts looking for corresponding request definitions in your configuration file. If found one, it will return a corresponding response, all according to your configurations. 
 
-* **method**, ignoring case ("GET" == "get")
+#### Request configuration
 
-* **url**, partially matched according to:
+When looking for a matching request configuration, Atlantis will consider these aspects:
 
- * **path** exactly, i.e. the detected request must have a path that says `/path/to/resource` according to above example.
+* **`method`** as in HTTP request method ("GET", "POST", ...). This field is mandatory in your configuration file. If you omit it, Atlantis will understand it as a request with explicitly no method which no self respecting HTTP client in the world would allow (most would default to "GET", which wouldn't match your configuration). 
 
- * **query** exactly-ish, as the query parameters (keys and corresponding values) must be exactly the same, but the order of appearance is ignored, meaning that the detected query could look either like `/path/to/resource?abc=yes&xyz=no` or `/path/to/resource?xyz=no&abc=yes` in order produce a match.
+* **`url`** is also mandatory and partially matched according to:
 
-* **headers** exactly-ish. The detected request can have more headers than what is configured in the JSON structure, as long as all configured headers (`Content-Type: text/plain` and `X-Request: custom` in our example) are present.
+ * **`scheme`** not matched against
 
-When all above criteria are met, the detected request is considered to have a matching configuration and the first corresponding response is returned by the tool. If no response exists or no matching request has been configured, the tool defaults to a `404 Not found` response or a `500 Internal error` response, would an unexpected exception take place.
+ * **`host`** not matched against
+
+ * **`port`** not matched against
+
+ * **`path`** is matched exactly, i.e. the detected request must have a path that says `/path/to/resource` according to above example
+
+ * **`query`** is matched exactly-ish, as the query parameters (keys and corresponding values) must be exactly the same, but the order of appearance is ignored, meaning that both `/path/to/resource?abc=yes&xyz=no` and `/path/to/resource?xyz=no&abc=yes` would contribute to a match
+
+ * **`fragment`** is matched exactly
+
+* **`headers`** are optional and, if present, are also matched exactly-ish. The request being analyzed is allowed to provide more headers than what is configured in the configuration file, as long as all configured headers (`Content-Type: text/plain` and `X-Request: custom` in our example) are present.
+
+When all above criteria are met, the detected request is considered to have a matching configuration. If no response exists or no matching request configuration could be found, the tool defaults to a `404 Not found` response. Would anything go wrong internally, say an unexpected exception, then a `500 Internal error` response is served.
+
+#### Response configuration
+
+When serving a mocked response, Atlantis will currently pick the first response configuration for a matched request and return it. The configuration will be read as:
+
+* **`responseCode`**, the HTTP status code with a corresponding description
+
+* **`headers`**, the list of key/value pairs
+
+* **`mime`**, the content type of your response body
+
+* **`text`**, a convenience field containing any clear text UTF-8 content for your response
+
+* **`asset`** points to the asset file in your app you wish to return as a byte array content. This may be any type of file, even a larger json file you just don't want to include directly in the configuration file. Be careful how you pick your `mime` field above.
+
+Would your configuration provide both a `text` field and an `asset` field, then the `text` field would gain precedence.
 
 As a lucky coincidence the config file protocol just happens to coincide with the output from [Postman](https://www.getpostman.com/) when downloading a collection as JSON.
