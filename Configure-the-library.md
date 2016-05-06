@@ -28,7 +28,7 @@ A full example could look something like this:
 }
 ```
 
-When Atlantis detects a network request, it starts looking for corresponding request definitions in your configuration file. If found one, it will return a corresponding response, all according to your configurations. 
+When Atlantis detects a network request, it will start looking for any matching request definitions in your configuration file and if found one, it will return a corresponding response. 
 
 #### Request configuration
 
