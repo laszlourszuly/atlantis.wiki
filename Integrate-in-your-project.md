@@ -14,7 +14,7 @@ You "activate" Atlantis by calling a static `start()` method, like so:
 mServer = Atlantis.start(context, configAsset, successCallback, errorCallback);
 ```
 
-This will return an Atlantis instance object to you, which you can use for further analysis of served responses and to stop the Atlantis server.
+This will return an Atlantis instance object to you, which you can use for further analysis of served responses and to stop that particular Atlantis server.
 
 * The **`context`** is used for reading asset files, including the configuration JSON asset. Atlantis will hold on to this context during it's entire life time in order to be able to serve your configured assets. Be careful how you reference the returned instance object, and which context you feed it with, to avoid memory leaks. You can read more on Android and memory leaks in [this](http://android-developers.blogspot.se/2009/01/avoiding-memory-leaks.html) still highly relevant blog post by Romain Guy.
 
@@ -24,7 +24,7 @@ This will return an Atlantis instance object to you, which you can use for furth
 
 #### Analyzing runtime activity
 
-You can start and stop capturing sessions in Atlantis. When in a capturing session, Atlantis will keep a history stack of served requests. You can then analyze this stack in order to verify the network behavior of your own code in automated test cases.
+As of version 1.1.0 you can also start and stop capturing sessions in Atlantis. When in a capturing session, Atlantis will keep a history stack of served requests. You can then analyze this stack in order to verify the network behavior of your own code in automated test cases.
 
 You use capturing sessions like so:
 
@@ -49,6 +49,6 @@ Stack<Request> history = mServer.getCapturedRequests();
 assertThat(history.size(), is(1));
 ```
 
-Atlantis will keep the captured history stack until you start a new session or you manually clear it by calling the `clearCapturedRequests()` method.
+Atlantis will keep the captured history stack until you start a new session or until you manually clear it by calling the `clearCapturedRequests()` method.
 
 And that's about it! You're ready to go!
