@@ -2,7 +2,7 @@ The Atlantis library is made available through JCenter, which is the default rep
 
 ```groovy
 dependencies {
-    compile 'com.echsylon.atlantis:atlantis:1.1.5'
+    compile 'com.echsylon.atlantis:atlantis:1.1.6'
 }
 ```
 
