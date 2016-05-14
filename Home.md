@@ -10,6 +10,6 @@ The Atlantis library will aid you in "mocking the Internet" on Android. It offer
 
 ### How does it work?
 
-The Atlantis library holds a minimal web server which is started and stopped at will by the target implementation (your code). The web server is configurable to take command over `http://localhost:8080` and serve pre-configured network responses to any corresponding pre-configured network requests.
+The Atlantis library holds a minimal web server which is started and stopped at will by the target implementation (your code). The web server is configured to take command over `http://localhost:8080` and serve pre-configured network responses to any corresponding network requests (targeting `http://localhost:8080`).
 
-The configuration is a JSON based file, placed as an asset along the app resources. A recommended approach is to place Atlantis and it's necessary configuration in a separate build type or flavor, keeping it isolated from your production configuration, still easily at hand when needed.
+The configuration is a JSON based file, placed as an asset along your app resources. A recommended approach is to place Atlantis and it's necessary configuration in a separate build type or flavor, keeping it isolated from your production configuration, still easily at hand when needed. This setup can be seen in action in the sample code as well.
