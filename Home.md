@@ -1,4 +1,4 @@
-The Atlantis library will aid you in "mocking the Internet" on Android. It offers an isolated and ideal representation of the Internet as you want it, without intruding on your application logic.
+The Atlantis library will aid you in "mocking the Internet" on Android. It offers an isolated and ideal representation of the Internet, as you want it, without intruding on your application logic.
 
 ##### *Now, why would anyone want to do that?*
 
