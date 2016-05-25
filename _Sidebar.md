@@ -1,5 +1,5 @@
 ### Atlantis
-* [[What it is|Atlantis]]
+* [[What it is|Home]]
 * [[How it works|How-it-works]]
 
 ### Configuration
