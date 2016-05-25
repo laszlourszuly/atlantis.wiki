@@ -49,3 +49,7 @@ When serving a response, Atlantis will by default pick the first response config
 * **`text`** is an optional convenience field, containing any clear text UTF-8 content for your response body. Atlantis will favor this field when serving a response if both `text` and `asset` is provided.
 
 * **`asset`** is also mandatory and points to an asset file in your apps context that you wish to return as a byte array content body. This may be any type of file, even a larger JSON file which you just don't want to include directly in the configuration JSON file. Be careful how you pick your `mime` field, though.
+
+* **`delay`** is an optional file that, when given alone, defines the amount of milliseconds to wait before serving the given response. This time is not to be confused with any sort of turn-around times. It is the time Atlantis will idle after a request has been matched, before serving the corresponding response, nothing else.
+
+* **`maxDelay`** is also optional. Alone it's ignored, but in conjunction with a `delay` the pair will define a time span. Atlantis will then pick a random delay time within this time span before serving a response. 
