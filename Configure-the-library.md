@@ -35,3 +35,17 @@ When looking for a matching request configuration, Atlantis will by default cons
 * **`headers`** are optional and, if present, are also matched exactly-ish: The request being analyzed is allowed to provide more headers than what is configured to pass the test, as long as all configured headers are present.
 
 When all above criteria are met, the detected request is considered to have a matching configuration and a corresponding response is served. If no matching request configuration could be found, or there is a request but it doesn't have any configured responses, Atlantis defaults to a `404 Not found` response. Would anything go wrong internally, say an unexpected runtime exception, then a `500 Internal error` response is served.
+
+#### Response configuration
+
+When serving a response, Atlantis will by default pick the first response configuration for a matched request and return it. Exactly as for the requests, you can define your custom *response filter* as well. The same limitations apply for these as for the request filters when it comes to JSON. The configuration for a response would consider these aspects:
+
+* **`responseCode`** is mandatory and defines the response status for the response.
+
+* **`headers`** are optional and describe the served response headers.
+
+* **`mime`** will be the content type for the response body. It's up to the user (i.e. you) to make sure your content type matches your actual content. Atlantis will not do any validation or so for you.
+
+* **`text`** is an optional convenience field, containing any clear text UTF-8 content for your response body. Atlantis will favor this field when serving a response if both `text` and `asset` is provided.
+
+* **`asset`** is also mandatory and points to an asset file in your apps context that you wish to return as a byte array content body. This may be any type of file, even a larger JSON file which you just don't want to include directly in the configuration JSON file. Be careful how you pick your `mime` field, though.
