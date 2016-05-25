@@ -9,3 +9,6 @@
 
 ### Integration
 * [[Integrate Atlantis in your app|Integrate-in-your-project]]
+
+### Reference
+* [JavaDoc](http://echsylon.github.io/atlantis/javadoc/index.html)
