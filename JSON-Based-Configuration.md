@@ -6,6 +6,7 @@ A full example of the Atlantis configuration file could look something like this
 
 ```json
 {
+    "requestFilter": "com.myapp.CustomRequestFilter",
     "requests": [{
         "url": "/path?abc=yes&xyz=no#phunny-fragment",
         "method": "GET",
@@ -13,6 +14,7 @@ A full example of the Atlantis configuration file could look something like this
             "Content-Type": "text/plain",
             "X-Request": "custom"
         },
+        "responseFilter": "com.myapp.CustomResponseFilter",
         "responses": [{
             "responseCode": {
                 "code": 200,
@@ -22,6 +24,8 @@ A full example of the Atlantis configuration file could look something like this
                 "X-Header-1": "value1",
                 "X-Header-2": "value2"
             },
+            "delay": 1000,
+            "maxDelay": 12000,
             "mime": "application/json",
             "text": "{\"attr\": \"value\"}"
         }]
