@@ -7,3 +7,31 @@ One way is to provide a JSON based asset, where you simply configure your reques
 The other way is to build up a Java `Object` tree by programmatically creating `Request` and `Response` objects and attach them as you see fit. This way is preferable when you only want to define a very small and targeted set of configurations, say during testing, where you, in your test case, want to define a well known response for a well known request and verify that particular behavior of your app.
 
 [Link to `Object` based configuration Wiki page]()
+
+You inject your configuration (JSON or object) into Atlantis when you start it. You can additionally also set a different configuration to your running Atlantis instance during runtim.
+
+When Atlantis detects a network request targeting the `http://localhost:8080` domain, it will start looking for a matching request definition in your configuration and, if found one, serve a corresponding response. 
+
+#### Request configuration
+
+When looking for a matching request configuration, Atlantis will by default consider the below aspects. You can, if you wish, create a custom request filter and inject it along with your configuration. Custom request filters can only be defined as Java `Object`s. You can, however, still *reference* a custom request filter from you JSON configuration file.
+
+* **`url`** is a mandatory field and is partially matched as:
+
+ * **`scheme`** isn't tested for
+
+ * **`host`** isn't tested for
+
+ * **`port`** isn't tested for
+
+ * **`path`** must match exactly, including case.
+
+ * **`query`** must match exactly-ish, as the query parameters (keys and corresponding values) must be exactly the same, but the order of appearance is ignored, meaning that both `?abc=yes&xyz=no` and `?xyz=no&abc=yes` would contribute to a match, while neither `?abc=yes&xyz=no&extra=yes` nor `?abc=yes` would as they both have too many or too few query parameters.
+
+ * **`fragment`** must match exactly.
+
+* **`method`**, as in HTTP request method, is a mandatory field. If you omit it, Atlantis will understand it as a request with explicitly no method, which no self respecting HTTP client in the world would allow (most would default to "GET", which wouldn't match your configuration). 
+
+* **`headers`** are optional and, if present, are also matched exactly-ish: The request being analyzed is allowed to provide more headers than what is configured to pass the test, as long as all configured headers are present.
+
+When all above criteria are met, the detected request is considered to have a matching configuration and a corresponding response is served. If no matching request configuration could be found, or there is a request but it doesn't have any configured responses, Atlantis defaults to a `404 Not found` response. Would anything go wrong internally, say an unexpected runtime exception, then a `500 Internal error` response is served.
