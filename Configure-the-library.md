@@ -34,17 +34,23 @@ When looking for a matching request configuration, Atlantis will by default cons
 
 * **`headers`** are optional and, if present, are also matched exactly-ish: The request being analyzed is allowed to provide more headers than what is configured to pass the test, as long as all configured headers are present.
 
-When all above criteria are met, the detected request is considered to have a matching configuration and a corresponding response is served. If no matching request configuration could be found, or there is a request but it doesn't have any configured responses, Atlantis defaults to a `404 Not found` response. Would anything go wrong internally, say an unexpected runtime exception, then a `500 Internal error` response is served.
+When all above criteria are met, the detected request is considered to have a matching configuration and a corresponding response is served. If no matching request configuration could be found, or there is a request but it doesn't have any configured responses, Atlantis defaults to a `404 Not found` response. Would anything go wrong internally, say an unexpected run time exception, then a `500 Internal error` response is served.
+
+Your request configuration could additionally provide:
+
+* **`responses`** which would be a list of response configurations. Technically this can be an empty list, but to make sense you should provide at least one response configuration. You can define more than one too, and provide a custom response filter which would define the logic for which response to serve.
+
+* **`response filter`** to have custom Java logic to pick a response to serve. The default implementation will always return the first response.
 
 #### Response configuration
 
 When serving a response, Atlantis will by default pick the first response configuration for a matched request and return it. Exactly as for the requests, you can define your custom *response filter* as well. The same limitations apply for these as for the request filters when it comes to JSON. The configuration for a response would consider these aspects:
 
-* **`responseCode`** is mandatory and defines the response status for the response.
+* **`status code`** is mandatory and defines the response status for the response.
 
 * **`headers`** are optional and describe the served response headers.
 
-* **`mime`** will be the content type for the response body. It's up to the user (i.e. you) to make sure your content type matches your actual content. Atlantis will not do any validation or so for you.
+* **`mime type`** will be the content type for the response body. It's up to the user (i.e. you) to make sure your content type matches your actual content. Atlantis will not do any validation or so for you.
 
 * **`text`** is an optional convenience field, containing any clear text UTF-8 content for your response body. Atlantis will favor this field when serving a response if both `text` and `asset` is provided.
 
@@ -52,4 +58,4 @@ When serving a response, Atlantis will by default pick the first response config
 
 * **`delay`** is an optional file that, when given alone, defines the amount of milliseconds to wait before serving the given response. This time is not to be confused with any sort of turn-around times. It is the time Atlantis will idle after a request has been matched, before serving the corresponding response, nothing else.
 
-* **`maxDelay`** is also optional. Alone it's ignored, but in conjunction with a `delay` the pair will define a time span. Atlantis will then pick a random delay time within this time span before serving a response. 
+* **`max delay`** is also optional. Alone it's ignored, but in conjunction with a `delay` the pair will define a time span. Atlantis will then pick a random delay time within this time span before serving a response. 
