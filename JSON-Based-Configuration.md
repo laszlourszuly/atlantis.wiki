@@ -1,6 +1,4 @@
-The Atlantis configuration file is a simple JSON file with a well defined pattern. You simply state what an expected request should look like in terms of a URL, an HTTP request method, any (optional) headers and a desired response.
-
-By a "lucky coincidence" the configuration protocol just happens to overlap with the output from [Postman](https://www.getpostman.com/) when downloading a collection as JSON from it.
+The Atlantis configuration file is a simple JSON file with a well defined pattern. By a "lucky coincidence" the configuration protocol just happens to overlap with the output from [Postman](https://www.getpostman.com/) when downloading a collection as JSON from it. The Postman output is also enough for a bare minimum configuration.
 
 A full example of the Atlantis configuration file could look something like this:
 
@@ -41,7 +39,7 @@ All headers; in request- as well as in response configurations, can be defined i
 * As a single '\n' separated string (keys and values are separated by ':'). This is how Postman will export headers for requests:
 >     "headers": "X-Header-1: value-1\nX-Header-2: value-2"
 
-* As an array of objects with "key" and "value" attributes. This is also Postman style, but for responses:
+* As an array of objects with "key" and "value" attributes. This is also Postman style output, but for responses:
 >     "headers": [{
 >         "key": "X-Header-1",
 >         "value": "value-1"
@@ -51,3 +49,5 @@ All headers; in request- as well as in response configurations, can be defined i
 >     "headers": {
 >         "X-Header-1": "value-1"
 >     }
+
+Atlantis support all above formats and will internally convert them to a dictionary (a Java `HashMap<String, String>` to be more specific).
