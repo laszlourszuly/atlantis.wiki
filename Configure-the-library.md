@@ -10,7 +10,7 @@ One way is to provide a JSON based asset, where you simply configure your reques
 
 The other way is to build up a Java `Object` tree by programmatically creating `Request` and `Response` objects and attach them as you see fit. This way is preferable when you only want to define a very small and targeted set of configurations, say during testing, where you, in your test case, want to define a well known response for a well known request and verify that particular behavior of your app.
 
-[[Link to `Object` based configuration Wiki page|Object-Based-Configuration]]
+[[Link to Java Object based configuration Wiki page|Object-based-configuration]]
 
 You inject your configuration (JSON or object) into Atlantis when you start it. You can additionally also set a different configuration to your running Atlantis instance during runtim.
 
