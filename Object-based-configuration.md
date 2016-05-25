@@ -31,4 +31,4 @@ or on an already running instance:
 mServer.setConfiguration(context, configuration);
 ```
 
-For the complete set of features, see the JavaDoc (easiest to trigger directly from your app in Android Studio).
+For the complete set of features, see the [JavaDoc](http://echsylon.github.io/atlantis/javadoc/index.html).
