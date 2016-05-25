@@ -1,5 +1,7 @@
 The Atlantis configuration file is a simple JSON file with a well defined pattern. By a "lucky coincidence" the configuration protocol just happens to overlap with the output from [Postman](https://www.getpostman.com/) when downloading a collection as JSON from it. The Postman output is also enough for a bare minimum configuration.
 
+#### The JSON configuration tree
+
 A full example of the Atlantis configuration file could look something like this:
 
 ```json
@@ -32,7 +34,7 @@ A full example of the Atlantis configuration file could look something like this
 ```
 
 
-##### A short note on header configuration
+#### A short note on header configuration
 
 All headers; in request- as well as in response configurations, can be defined in three different ways:
 
