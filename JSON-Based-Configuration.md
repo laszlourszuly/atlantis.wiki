@@ -51,17 +51,3 @@ All headers; in request- as well as in response configurations, can be defined i
 >     "headers": {
 >         "X-Header-1": "value-1"
 >     }
-
-#### Response configuration
-
-When serving a mocked response, Atlantis will currently pick the first response configuration for a matched request and return it. The configuration will be read as:
-
-* **`responseCode`** as the HTTP status of the response.
-
-* **`headers`** as the response headers (same configuration options apply as for requests).
-
-* **`mime`** will be the content type of the response body.
-
-* **`text`** is a convenience field, containing any clear text UTF-8 content for your response body. This field takes precedence if both `text` and `asset` is provided.
-
-* **`asset`** points to an asset file in your app resources that you wish to return as a byte array content body. This may be any type of file, even a larger JSON file which you just don't want to include directly in the configuration file. Be careful how you pick your `mime` field, though.
