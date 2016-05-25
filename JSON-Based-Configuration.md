@@ -33,33 +33,6 @@ A full example of the Atlantis configuration file could look something like this
 }
 ```
 
-When you're done configuring, you just copy the configuration file to the assets folder of your app and provide the file name (relative to the assets folder) as you initialize Atlantis.
-
-When Atlantis detects a network request targeting the `http://localhost:8080` domain, it will start looking for a matching request definition in your configuration and, if found one, it will serve the corresponding response. 
-
-#### Request configuration
-
-When looking for a matching request configuration, Atlantis will consider these aspects:
-
-* **`url`** is a mandatory field and is partially matched as:
-
- * **`scheme`** isn't tested for
-
- * **`host`** isn't tested for
-
- * **`port`** isn't tested for
-
- * **`path`** must match exactly, including case.
-
- * **`query`** must match exactly-ish, as the query parameters (keys and corresponding values) must be exactly the same, but the order of appearance is ignored, meaning that both `?abc=yes&xyz=no` and `?xyz=no&abc=yes` would contribute to a match, but neither `?abc=yes&xyz=no&extra=yes` nor `?abc=yes` would.
-
- * **`fragment`** must match exactly.
-
-* **`method`** as in HTTP request method ("GET", "POST", ...). This field is mandatory in your configuration file. If you omit it, Atlantis will understand it as a request with explicitly no method, which no self respecting HTTP client in the world would allow (most would default to "GET", which wouldn't match your configuration). 
-
-* **`headers`** are optional and, if present, are also matched exactly-ish: The request being analyzed is allowed to provide more headers than what is configured in the configuration file, as long as all configured headers are present.
-
-When all above criteria are met, the detected request is considered to have a matching configuration. If no response exists or no matching request configuration could be found, Atlantis defaults to a `404 Not found` response. Would anything go wrong internally, say an unexpected exception, then a `500 Internal error` response is served.
 
 ##### A short note on header configuration
 
