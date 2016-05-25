@@ -1,6 +1,6 @@
 The Atlantis configuration file is a simple JSON file with a well defined pattern. You simply state what an expected request should look like in terms of a URL, an HTTP request method, any (optional) headers and a desired response.
 
-As a "lucky coincidence" the configuration protocol just happens to also overlap with the output from [Postman](https://www.getpostman.com/) when downloading a collection as JSON from it.
+By a "lucky coincidence" the configuration protocol just happens to overlap with the output from [Postman](https://www.getpostman.com/) when downloading a collection as JSON from it.
 
 A full example of the Atlantis configuration file could look something like this:
 
