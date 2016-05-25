@@ -1,8 +1,8 @@
-The Atlantis library is made available through JCenter, which is the default repository for Android Gradle projects. You simply add an entry in the `dependencies` section in your `build.gradle` file, like so:
+The Atlantis library is made available through JCenter, which is the default repository for Android Gradle projects. This means you don't have to add any extra maven repository to your gradle config, you just need to define your dependency.
 
 ```groovy
 dependencies {
-    compile 'com.echsylon.atlantis:atlantis:1.1.6'
+    compile 'com.echsylon.atlantis:atlantis:[VERSION_NAME]'
 }
 ```
 
