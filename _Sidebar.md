@@ -3,7 +3,7 @@
 * [[How it works|How-it-works]]
 
 ### Configuration
-* [[Configuration|Configure-the-library]]
+* [[How to configure the library|Configure-the-library]]
 * [[JSON based configuration|JSON-based-configuration]]
 
 ### Integration
