@@ -1,24 +1,20 @@
-There are no less than two ways to configure your Atlantis request/response mappings, both being suitable for slightly different use cases.
+You have a wide spectra of configuration options at your hand with the Atlantis library. Some of them affect the actual behavior of Atlantis, while most of them only affect what and how to respond to (some) HTTP requests.
 
-#### JSON based configuration
+You inject your configuration into Atlantis when you start it and you can, of course, also set a different configuration to your running Atlantis instance.
 
-One way is to provide a JSON based asset, where you simply configure your requests and corresponding responses as a JSON tree. This approach is convenient when you wish to do the configuration "once and for all" and relatively rarely (well...) change it, e.g. during the early phases of new development, while waiting for the server implementation to mature (given that the API itself is somewhat mature). This approach also implies a minimal effort from a code perspective as you don't have to create a lot of objects from code.
+When Atlantis then detects a network request targeting the `http://localhost:8080` domain, it will start looking for a matching request definition in your configuration and, if found one, serve a corresponding response.
 
-[[Link to JSON based configuration Wiki page|JSON-Based-Configuration]]
+#### Global configuration
 
-#### Java Object based configuration
+These options affect the actual behavior of the Atlantis library.
 
-The other way is to build up a Java `Object` tree by programmatically creating `Request` and `Response` objects and attach them as you see fit. This way is preferable when you only want to define a very small and targeted set of configurations, say during testing, where you, in your test case, want to define a well known response for a well known request and verify that particular behavior of your app.
+* **`request filters`** have the responsibility to match request configurations against a set of input parameters (like urls, headers and alike). They can be written in Java and then either injected from code or referenced from your JSON configuration file.
 
-[[Link to Java Object based configuration Wiki page|Object-based-configuration]]
-
-You inject your configuration (JSON or object) into Atlantis when you start it. You can additionally also set a different configuration to your running Atlantis instance during runtim.
-
-When Atlantis detects a network request targeting the `http://localhost:8080` domain, it will start looking for a matching request definition in your configuration and, if found one, serve a corresponding response. 
+* **`fallback base url`**, if given, allows Atlantis to fall back on a real world request for those requests which don't have any matching configurations. Atlantis will internally take the value given here and append the corresponding request's `path`, `query` and `fragment` (in that order) and pass this new URL to the world.
 
 #### Request configuration
 
-When looking for a matching request configuration, Atlantis will by default consider the below aspects. You can, if you wish, create a custom request filter and inject it along with your configuration. Custom request filters can only be defined as Java `Object`s. You can, however, still *reference* a custom request filter from you JSON configuration file.
+When looking for a matching request configuration, Atlantis will by default consider the below aspects.
 
 * **`url`** is a mandatory field and is partially matched as:
 
@@ -48,7 +44,7 @@ Your request configuration could additionally provide:
 
 #### Response configuration
 
-When serving a response, Atlantis will by default pick the first response configuration for a matched request and return it. Exactly as for the requests, you can define your custom *response filter* as well. The same limitations apply for these as for the request filters when it comes to JSON. The configuration for a response would consider these aspects:
+Atlantis offers the below configuration options for a response:
 
 * **`status code`** is mandatory and defines the response status for the response.
 
@@ -58,8 +54,25 @@ When serving a response, Atlantis will by default pick the first response config
 
 * **`text`** is an optional convenience field, containing any clear text UTF-8 content for your response body. Atlantis will favor this field when serving a response if both `text` and `asset` is provided.
 
-* **`asset`** is also mandatory and points to an asset file in your apps context that you wish to return as a byte array content body. This may be any type of file, even a larger JSON file which you just don't want to include directly in the configuration JSON file. Be careful how you pick your `mime` field, though.
+* **`asset`** is also optional and points to an asset file in your apps context that you wish to return as a byte array content body. This may be any type of file, even a larger JSON file which you just don't want to include directly in the configuration JSON file. Be careful how you pick your `mime` field, though.
 
-* **`delay`** is an optional file that, when given alone, defines the amount of milliseconds to wait before serving the given response. This time is not to be confused with any sort of turn-around times. It is the time Atlantis will idle after a request has been matched, before serving the corresponding response, nothing else.
+* **`delay`** is an optional file that, when given alone, defines the amount of milliseconds to wait before serving the given response. This time is not to be confused with any sort of turn-around times. It is the time Atlantis will idle after a request has been matched, before serving the corresponding response.
 
-* **`max delay`** is also optional. Alone it's ignored, but in conjunction with a `delay` the pair will define a time span. Atlantis will then pick a random delay time within this time span before serving a response. 
+* **`max delay`** is also optional. Alone it's ignored, but in conjunction with a `delay` the pair will define a time span. Atlantis will then pick a random delay time within this time span before serving a response.
+
+#### How to define the configurations
+
+Atlantis offers no less than two ways of defining your configurations, suitable for slightly different use cases. Both ways will have the same result, but offer different angles of convenience to you as a developer.
+
+##### JSON based configuration
+
+One way is to [[provide a JSON based asset|JSON-Based-Configuration]], where you simply configure Atlantis, your requests and corresponding responses as a JSON tree.
+
+This approach is convenient when you wish to do the configuration "once and for all" and relatively rarely (well...) change it, e.g. during the early phases of new development, while waiting for the server implementation to mature. This approach also implies a minimal effort from a code perspective as you don't have to write any extra code.
+
+##### Java Object based configuration
+
+The other way is to [[build up a Java `Object` tree|Object-based-configuration]] by programmatically creating a `Configuration` object and `Request` and `Response` objects and attach them as you see fit.
+
+This way is preferable when you only want to define a very small and targeted set of configurations, say during testing, where you want to define a well known targeted response for a well known targeted request.
+
