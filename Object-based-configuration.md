@@ -5,6 +5,7 @@ You could build a Java configuration like this:
 ```java
 Configuration configuration = new Configuration.Builder()
         .withRequestFilter(new CustomRequestFilter())
+        .withFallbackBaseUrl("http://api.service.com")
         .withRequest(new Request.Builder()
                 .withUrl("/path/to/resource")
                 .withMethod("get")
