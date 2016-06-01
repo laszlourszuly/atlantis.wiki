@@ -7,6 +7,7 @@ A full example of the Atlantis configuration file could look something like this
 ```json
 {
     "requestFilter": "com.myapp.CustomRequestFilter",
+    "fallbackBaseUrl": "http://api.service.com",
     "requests": [{
         "url": "/path?abc=yes&xyz=no#phunny-fragment",
         "method": "GET",
