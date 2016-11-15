@@ -88,3 +88,9 @@ Stack<Request> history = mServer.getCapturedRequests();
 assertThat(history.size(), is(1));
 ```
 
+#### Straining the beast
+When you're no longer interested in serving mock responses, you simply stop Atlantis by calling:
+
+```java
+mServer.stop();
+```
