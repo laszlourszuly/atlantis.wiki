@@ -49,4 +49,11 @@ Configuration config = new Configuration.Builder()
 You can find some documentation on the JSON [[here|JSON-Configuration-File]] and some JavaDoc [here](http://echsylon.github.io/atlantis/javadoc/index.html).
 
 #### Unleashing Atlantis
+You "activate" Atlantis by calling a static start() method, like so:
 
+```java
+// This would be the name of configuration JSON file
+// in your apps "assets" folder.
+String configAsset = "atlantis_config.json";
+mServer = Atlantis.start(context, configAsset, null, null);
+```
