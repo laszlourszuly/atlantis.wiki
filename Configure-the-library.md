@@ -1,78 +1,141 @@
-You have a wide spectra of configuration options at your hand with the Atlantis library. Some of them affect the actual behavior of Atlantis, while most of them only affect what and how to respond to (some) HTTP requests.
+There are two ways to configure the mock data of Atlantis. One is to write a configuration JSON, which is injected into Atlantis and the other is to build a `Configuration` object from code.
 
-You inject your configuration into Atlantis when you start it and you can, of course, also set a different configuration to your running Atlantis instance.
+The two approaches have different beneficial properties. The former is convenient when you wish to configure your mock content "once-and-for-all", say like a demo flavor or during early development, and then just run your app, forgetting about the back-end. The latter is maybe more convenient when you temporarily need a known behavior or frequently need to change the behavior, say when unit testing your app.
 
-When Atlantis then detects a network request targeting the `http://localhost:8080` domain, it will start looking for a matching request definition in your configuration and, if found one, serve a corresponding response.
+#### The Configuration JSON
+```javascript
+{
+    /**
+     * Defines a base url for "real" resources. If this attribute is
+     * given Atlantis will try to request a real resource from the real
+     * world if a given request can't be found in the configuration.
+     * This is an incubation feature. Use with caution.
+     */
+    "fallbackBaseUrl": "http://realurl.com",
 
-#### Global configuration
+    /**
+     * Enables means of injecting custom request validation logic to
+     * Atlantis. Would you like to have a different filtering behavior
+     * for your requests to mock, then you can implement the Request#Filter
+     * interface and state your implementations fully qualified name here.
+     */
+    "requestFilter": "com.myapp.atlantis.filters.MyRequestFilter",
 
-These options affect the actual behavior of the Atlantis library.
+    /**
+     * Lists a description of all requests that should be served with
+     * mocked responses.
+     */
+    "requests": [{
 
-* **`request filters`** have the responsibility to match request configurations against a set of input parameters (like urls, headers and alike). They can be written in Java and then either injected from code or referenced from your JSON configuration file.
+        /**
+         * Describes the request URL. The default Request#Filter
+         * implementation allows you to express your URL's with regular
+         * expressions.
+         */
+        "url": "/path/[a-zA-Z_]+/whatever",
 
-* **`fallback base url`**, if given, allows Atlantis to fall back on a real world request for those requests which don't have any matching configurations. Atlantis will internally take the value given here and append the corresponding request's `path`, `query` and `fragment` (in that order) and pass this new URL to the world.
+        /**
+         * Describes the request method. The default Request#Filter includes
+         * the method when searching for requests to serve mocked content.
+         */
+        "method": "get",
 
-#### Request configuration
+        /**
+         * Enables means of injecting logic to pick a mocked response to
+         * serve. There are default implementations for this, available to
+         * use:
+         * 
+         * DefaultResponseFilter - will always deliver the first response
+         *     defined for any given request.
+         * RandomResponseFilter - will deliver a random response from the
+         *     defined responses for any given request.
+         * SerialResponseFilter - will deliver "the next response" from the
+         *     defined responses for any given request.
+         */
+        "responseFilter": "com.myapp.atlantis.filters.MyResponseFilter",
 
-When looking for a matching request configuration, Atlantis will by default consider the below aspects.
+        /**
+         * Describes any mandatory request headers. The default Request#Filter
+         * will check for all headers listed here. Order is not matched, nor
+         * are regular expressions supported.
+         *
+         * Meanwhile a dictionary style is recommended, the headers can be
+         * expressed in two more ways:
+         *
+         * As a single string:
+         * "headers": "key1:value1 \n key2:value2"
+         *
+         * As a list of objects:
+         * "headers": [{
+         *     "key": "my_key",
+         *     "value": "my_value"
+         * }]
+         */
+        "headers": {
+            "key_one": "value_one",
+            "key_two": "value_two"
+        },
 
-* **`url`** is a mandatory field and is partially matched as:
+        /**
+         * Lists all mock responses that can be served to the current
+         * request.
+         */
+        "responses": [{
 
- * **`scheme`** isn't tested for
+            /**
+             * Defines the response code of the response
+             */
+            "responseCode": {
+                "code": 200,
+                "name": "OK"
+            },
 
- * **`host`** isn't tested for
+            /**
+             * The mime type of the response.
+             *
+             * This field is deprecated. The mime type of the response
+             * should be controlled with the Content-Type header instead.
+             */
+            "mime": "application/json",
 
- * **`port`** isn't tested for
+            /**
+             * Defines the response content as clear text. No validation
+             * is made on whether the content matches any other response
+             * definitions (such as a Content-Type header definition).
+             */
+            "text": "{\"key\": \"value\"}",
 
- * **`path`** must match exactly, including case.
+            /**
+             * Points to an external asset. The asset will be read as a
+             * byte array. No further validation is made here either. The
+             * asset can be stored in a Android asset resource, in which
+             * case this value is to be prefixed with "asset://", or a
+             * file somewhere on the file system, in which case it should
+             * be prefixed with "file://".
+             */
+            "asset": "asset://response_1.json",
 
- * **`query`** must match exactly-ish, as the query parameters (keys and corresponding values) must be exactly the same, but the order of appearance is ignored, meaning that both `?abc=yes&xyz=no` and `?xyz=no&abc=yes` would contribute to a match, while neither `?abc=yes&xyz=no&extra=yes` nor `?abc=yes` would as they both have too many or too few query parameters.
+            /**
+             * Describes the response delay metrics. If given, Atlantis
+             * will wait for this amount of milliseconds before serving
+             * this response. If also the "maxDelay" attribute is given,
+             * then Atlantis will wait a random amount of time between
+             * "delay" and "maxDelay" before serving this response.
+             */
+            "delay": 20,
+            "maxDelay": 25000,
 
- * **`fragment`** must match exactly.
-
-* **`method`**, as in HTTP request method, is a mandatory field. If you omit it, Atlantis will understand it as a request with explicitly no method, which no self respecting HTTP client in the world would allow (most would default to "GET", which wouldn't match your configuration). 
-
-* **`headers`** are optional and, if present, are also matched exactly-ish: The request being analyzed is allowed to provide more headers than what is configured to pass the test, as long as all configured headers are present.
-
-When all above criteria are met, the detected request is considered to have a matching configuration and a corresponding response is served. If no matching request configuration could be found, or there is a request but it doesn't have any configured responses, Atlantis defaults to a `404 Not found` response. Would anything go wrong internally, say an unexpected run time exception, then a `500 Internal error` response is served.
-
-Your request configuration could additionally provide:
-
-* **`responses`** which would be a list of response configurations. Technically this can be an empty list, but to make sense you should provide at least one response configuration. You can define more than one too, and provide a custom response filter which would define the logic for which response to serve.
-
-* **`response filter`** to have custom Java logic to pick a response to serve. The default implementation will always return the first response.
-
-#### Response configuration
-
-Atlantis offers the below configuration options for a response:
-
-* **`status code`** is mandatory and defines the response status for the response.
-
-* **`headers`** are optional and describe the served response headers.
-
-* **`mime type`** will be the content type for the response body. It's up to the user (i.e. you) to make sure your content type matches your actual content. Atlantis will not do any validation or so for you.
-
-* **`text`** is an optional convenience field, containing any clear text UTF-8 content for your response body. Atlantis will favor this field when serving a response if both `text` and `asset` is provided.
-
-* **`asset`** is also optional and points to an asset file in your apps context that you wish to return as a byte array content body. This may be any type of file, even a larger JSON file which you just don't want to include directly in the configuration JSON file. Be careful how you pick your `mime` field, though.
-
-* **`delay`** is an optional file that, when given alone, defines the amount of milliseconds to wait before serving the given response. This time is not to be confused with any sort of turn-around times. It is the time Atlantis will idle after a request has been matched, before serving the corresponding response.
-
-* **`max delay`** is also optional. Alone it's ignored, but in conjunction with a `delay` the pair will define a time span. Atlantis will then pick a random delay time within this time span before serving a response.
-
-#### How to define the configurations
-
-Atlantis offers no less than two ways of defining your configurations, suitable for slightly different use cases. Both ways will have the same result, but offer different angles of convenience to you as a developer.
-
-##### JSON based configuration
-
-One way is to [[provide a JSON based asset|JSON-Based-Configuration]], where you simply configure Atlantis, your requests and corresponding responses as a JSON tree.
-
-This approach is convenient when you wish to do the configuration "once and for all" and relatively rarely (well...) change it, e.g. during the early phases of new development, while waiting for the server implementation to mature. This approach also implies a minimal effort from a code perspective as you don't have to write any extra code.
-
-##### Java based configuration
-
-The other way is to [[build up a Java object tree|Object-based-configuration]] by programmatically creating a `Configuration` object and `Request` and `Response` objects and attach them as you see fit.
-
-This way is preferable when you only want to define a very small and targeted set of configurations, say during testing, where you want to define a well known targeted response for a well known targeted request.
+            /**
+             * Defines the headers to deliver along the served response.
+             * The same rules apply for response header definitions as
+             * for the request headers.
+             */
+            "headers": {
+                "my_key_1": "my_value_1",
+                "my_key_2": "my_value_2"
+            }
+        }]
+    }]
+}
+```
 
