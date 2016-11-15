@@ -1,6 +1,5 @@
 ### Atlantis
-* [[What it is|Home]]
-* [[How to|How-To]]
+* [[How to|Home]]
 
 ### Reference
 * [[JSON Configuration syntax|JSON-Configuration-File]]
