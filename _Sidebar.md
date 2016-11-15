@@ -4,7 +4,6 @@
 
 ### Configuration
 * [[How to configure the library|Configure-the-library]]
-* [[JSON based configuration|JSON-based-configuration]]
 * [[Java based configuration|Object-based-configuration]]
 
 ### Integration
