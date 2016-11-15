@@ -1,11 +1,52 @@
-#### Minimal web server
+Atlantis is built for Android. You simply add a gradle dependency and you're ready to go:
 
-The Atlantis library holds a minimal web server which is started and stopped at will by the target implementation (your code). The web server is configured to take command over `http://localhost:8080` and serve pre-configured network responses (by you) to any corresponding network requests targeting `http://localhost:8080`.
+```groovy
+compile 'com.echsylon.atlantis:atlantis:1.5.2'
+```
 
-#### How it integrates with your app
+#### Mock the Internet
 
-The server is positioned between your app, still in your apps sandbox, though, and the real Internet, hence, it doesn't require any modification to your internal HTTP layer what so ever; you are testing what you're delivering and you're delivering what you're developing. No temporary code, no mocked objects, only real and lovable code.
+You need to define which requests you want to intercept and what mock response you want to serve to them. You can either do this in a JSON configuration file (suitable during development) or you can create a `Configuration` object runtime (suitable when testing).
 
-#### How it's configured
+A minimal JSON configuration example could look something like this:
 
-The *configuration* can either be done in a JSON based file, placed as an asset along your app resources, or be built programmatically as an object tree. A recommended approach when integrating with Atlantis is to place it and any additional configuration JSON assets or object initialization code in a separate build type or flavor, keeping it isolated from your production build, still easily at hand when needed. This setup can be seen in action in the sample code, where the `debug` build type holds the Atlantis stuff.
+```javascript
+{
+    "requests": [{
+        "url": "/path/to/resource\\?id=[0-9]+",
+        "method": "get",
+        "responses": [{
+            "text": "{\"key\": \"value\"}",
+            "responseCode": {
+                "code": 200,
+                "name": "OK"
+            },
+            "headers": {
+                "Content-Type": "application/json",
+                "Date": "Mon, 14 Nov 2016 11:28:57 GMT"
+            }
+        }]
+    }]
+}
+```
+
+The same example built in Java would look like this:
+```java
+Configuration config = new Configuration.Builder()
+        .withRequest(new Request.Builder()
+                .withUrl("/path/to/resource\\?id=[0-9]+")
+                .withMethod("get")
+                .withResponse(new Response.Builder()
+                        .withContent("{\"key\": \"value\"}")
+                        .withStatus(200, "OK")
+                        .withHeader("Content-Type", "application/json")
+                        .withHeader("Date", "Mon, 14 Nov 2016 11:28:57 GMT")
+                        .build())
+                .build())
+        .build();
+```
+
+You can find some documentation on the JSON [[here|JSON-Configuration-File]] and some JavaDoc [here](http://echsylon.github.io/atlantis/javadoc/index.html).
+
+#### Unleashing Atlantis
+
