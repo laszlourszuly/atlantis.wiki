@@ -3,8 +3,8 @@
 * [[How it works|How-it-works]]
 
 ### Configuration
-* [[How to configure the library|Configure-the-library]]
 * [[Java based configuration|Object-based-configuration]]
+* [[The JSON Configuration syntax|JSON-Configuration-File]]
 
 ### Integration
 * [[Integrate Atlantis in your app|Integrate-in-your-project]]
