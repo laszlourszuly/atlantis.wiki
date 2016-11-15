@@ -2,7 +2,7 @@
 Atlantis is built for Android. You simply add a Gradle dependency and you're ready to go:
 
 ```groovy
-compile 'com.echsylon.atlantis:atlantis:1.5.2'
+compile 'com.echsylon.atlantis:atlantis:1.5.3'
 ```
 
 #### Mock the Internet
