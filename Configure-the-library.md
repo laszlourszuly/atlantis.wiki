@@ -2,7 +2,7 @@ There are two ways to configure the mock data of Atlantis. One is to write a con
 
 The two approaches have different beneficial properties. The former is convenient when you wish to configure your mock content "once-and-for-all", say like a demo flavor or during early development, and then just run your app, forgetting about the back-end. The latter is maybe more convenient when you temporarily need a known behavior or frequently need to change the behavior, say when unit testing your app.
 
-#### The Configuration JSON
+#### The JSON Configuration File
 ```javascript
 {
     /**
@@ -139,3 +139,25 @@ The two approaches have different beneficial properties. The former is convenien
 }
 ```
 
+#### The Java Configuration Object
+```java
+Configuration configuration = new Configuration.Builder()
+        .withRequestFilter(new CustomRequestFilter())
+        .withFallbackBaseUrl("http://api.service.com")
+        .withRequest(new Request.Builder()
+                .withUrl("/path/to/resource")
+                .withMethod("get")
+                .withResponseFilter(new RandomResponseFilter())
+                .withResponse(new Response.Builder()
+                        .withStatus(200, "OK")
+                        .withMimeType("application/json")
+                        .withContent("{}")
+                        .build()))
+                .withResponse(new Response.Builder()
+                        .withStatus(404, "Not found")
+                        .withMimeType("text/plain")
+                        .withContent("Couldn't find the resource")
+                        .build())
+                .build())
+        .build();
+```
