@@ -1,4 +1,3 @@
-#### The JSON Configuration File
 ```javascript
 {
     /**
