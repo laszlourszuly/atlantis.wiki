@@ -46,7 +46,7 @@ Configuration config = new Configuration.Builder()
         .build();
 ```
 
-You can find some documentation on the JSON [[here|JSON-Configuration-File]] and some JavaDoc [here](http://echsylon.github.io/atlantis/javadoc/index.html).
+You can find more technical details for both the JSON and Java API linked in the sidebar.
 
 #### Unleashing Atlantis
 Atlantis listens for requests targeting `http://localhost:8080`. Hence, you need to somehow switch the domain of your app's URLs. Typically you would do this by defining different `buildType`s or `flavor`s in your gradle script each of which would define a custom base URL in a designated `buildConfigField`.
