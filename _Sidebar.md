@@ -3,4 +3,4 @@
 
 ### Reference
 * [[JSON Configuration syntax|JSON-Configuration-File]]
-* [JavaDoc](http://echsylon.github.io/atlantis/javadoc/index.html)
+* [JavaDoc](https://echsylon.github.io/atlantis/index.html)
