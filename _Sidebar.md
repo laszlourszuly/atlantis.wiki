@@ -2,5 +2,5 @@
 * [[How to|Home]]
 
 ### Reference
-* [[JSON Configuration syntax|JSON-Configuration-File]]
-* [JavaDoc](https://echsylon.github.io/atlantis/index.html)
+* [[JSON API|JSON-Configuration-File]]
+* [Java API](https://echsylon.github.io/atlantis/index.html)
