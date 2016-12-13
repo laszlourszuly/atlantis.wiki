@@ -33,7 +33,7 @@
          * Describes the request method. The default Request#Filter includes
          * the method when searching for requests to serve mocked content.
          */
-        "method": "get",
+        "method": "GET",
 
         /**
          * Enables means of injecting logic to pick a mocked response to
