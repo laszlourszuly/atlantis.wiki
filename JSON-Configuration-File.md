@@ -72,8 +72,7 @@
         },
 
         /**
-         * Lists all mock responses that can be served to the current
-         * request.
+         * Lists all mock responses that can be served to the current request.
          */
         "responses": [{
 
