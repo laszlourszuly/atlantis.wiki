@@ -6,3 +6,7 @@ There are some significant changes under the hood in this release;
 slow network etc.
 
 * Parts of the public API have changed. This is a combination of a clean-up effort.
+
+Check out the "Reference" section in the side bar for the technical documentation.
+
+Feel free to raise a ticket for any bugs, feature requests or just a topic you'd like to discuss.
