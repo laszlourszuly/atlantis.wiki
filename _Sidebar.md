@@ -1,5 +1,5 @@
 ### News
-* [[Version 2.0 is here|News]]
+* [[Version 2.0|News]]
 
 ### Atlantis
 * [[How to|Home]]
