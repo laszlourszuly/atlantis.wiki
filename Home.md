@@ -2,11 +2,11 @@
 Atlantis is built for Android. You simply add a Gradle dependency and you're ready to go:
 
 ```groovy
-compile 'com.echsylon.atlantis:atlantis:1.6.0'
+compile 'com.echsylon.atlantis:atlantis:2.0.0'
 ```
 
 #### Mock the Internet
-You need to define which requests you want to intercept and what mock response you want to serve to them. You can either do this in a JSON configuration file (suitable during development) or you can create a `Configuration` object runtime (suitable when testing).
+You need to define which requests you want to intercept and what mock response you want to have served for them. You can either do this in a JSON configuration file (suitable during development) or you can create a `Configuration` object runtime (suitable when testing).
 
 A minimal JSON configuration example could look something like this:
 
@@ -16,11 +16,9 @@ A minimal JSON configuration example could look something like this:
         "url": "/path/to/resource\\?id=[0-9]+",
         "method": "get",
         "responses": [{
+            "code": 200,
+            "phrase": "OK",
             "text": "{\"key\": \"value\"}",
-            "responseCode": {
-                "code": 200,
-                "name": "OK"
-            },
             "headers": {
                 "Content-Type": "application/json",
                 "Date": "Mon, 14 Nov 2016 11:28:57 GMT"
@@ -34,13 +32,13 @@ The same example built in Java would look like this:
 ```java
 Configuration config = new Configuration.Builder()
         .withRequest(new Request.Builder()
-                .withUrl("/path/to/resource\\?id=[0-9]+")
-                .withMethod("get")
-                .withResponse(new Response.Builder()
-                        .withContent("{\"key\": \"value\"}")
-                        .withStatus(200, "OK")
-                        .withHeader("Content-Type", "application/json")
-                        .withHeader("Date", "Mon, 14 Nov 2016 11:28:57 GMT")
+                .setMethod("get")
+                .setUrl("/path/to/resource\\?id=[0-9]+")
+                .setResponse(new Response.Builder()
+                        .setBody("{\"key\": \"value\"}")
+                        .setStatus(200, "OK")
+                        .addHeader("Content-Type", "application/json")
+                        .addHeader("Date", "Mon, 14 Nov 2016 11:28:57 GMT")
                         .build())
                 .build())
         .build();
@@ -51,22 +49,21 @@ You can find more technical details for both the JSON and Java API linked in the
 #### Unleashing Atlantis
 Atlantis listens for requests targeting `http://localhost:8080`. Hence, you need to somehow switch the domain of your app's URLs. Typically you would do this by defining different `buildType`s or `flavor`s in your gradle script each of which would define a custom base URL in a designated `buildConfigField`.
 
-Once you have control over your base URL you "activate" Atlantis by calling a static `start()` method, like so:
+Once you have control over your base URL you "activate" the "mocked internet" by calling either of the `Atlantis#start(Context, InputStream)` or `Atlantis#start(Context, Configuration)` methods. The mock environment then lives until you call `Atlantis#stop()` or the garbage collector reclaims your `Atlantis` instance.
 
 ```java
-// This would be the name of configuration JSON file
-// in your apps "assets" folder.
-String configAsset = "atlantis_config.json";
-mServer = Atlantis.start(context, configAsset, null, null);
+// "config.json" would be the name of the configuration JSON
+// file in your apps "assets" folder.
+AssetManager assetManager = getAssets();
+InputStream inputStream = assetManager.open("config.json");
+Atlantis atlantis = new Atlantis(context, inputStream);
 ```
-
-This returns an Atlantis instance to you, which you can use for further analysis of served responses etc. There is a similar `start()` method that takes a `Configuration` object instead of an asset name as well.
 
 #### Checking up on Atlantis
 If you need to verify which requests have been served by Atlantis (could be interesting in your test cases), you can do it like this:
 
 ```java
-mServer.startCapturing();
+atlantis.setRecordServedRequestsEnabled(true);
 
 // Perform your network requests as your app normally does,
 // maybe through Volley, or HttpURLConnection or any other
@@ -80,11 +77,10 @@ connection.getResponseCode();
 // Stop capturing to prevent distorting of your test data
 // Note that Atlantis will keep the history stack until
 // you start a new capturing session.
-mServer.stopCapturing();
-Stack<Request> history = mServer.getCapturedRequests();
+atlantis.setRecordServedRequestsEnabled(false);
+List<MockRequest> history = atlantis.servedRequests();
 
-// Verify the history content according to your use case
-// be it test code or actual implementation.
+// Verify the history content as you see fit.
 assertThat(history.size(), is(1));
 ```
 
@@ -92,5 +88,5 @@ assertThat(history.size(), is(1));
 When you're no longer interested in serving mock responses, you simply stop Atlantis by calling:
 
 ```java
-mServer.stop();
+atlantis.stop();
 ```
