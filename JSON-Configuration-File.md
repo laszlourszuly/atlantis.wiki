@@ -80,45 +80,23 @@
             /**
              * Defines the response code of the response
              */
-            "responseCode": {
-                "code": 200,
-                "name": "OK"
-            },
+            "code": 200,
 
             /**
-             * The mime type of the response.
-             *
-             * This field is deprecated. The mime type of the response
-             * should be controlled with the Content-Type header instead.
+             * Defines the corresponding response phrase
              */
-            "mime": "application/json",
+            "phrase": "OK",
 
             /**
-             * Defines the response content as clear text. No validation
-             * is made on whether the content matches any other response
-             * definitions (such as a Content-Type header definition).
+             * Defines the response content body. This can either be an
+             * "asset://..." reference, a "file://..." path or clear text.
+             * No validation is made whether the content matches any other
+             * response metrics (such as a "Content-Type" header etc).
+             * Atlantis will add a "Content-Length" header, unless you have
+             * already added one manually, in which case your header will
+             * be honored.
              */
             "text": "{\"key\": \"value\"}",
-
-            /**
-             * Points to an external asset. The asset will be read as a
-             * byte array. No further validation is made here either. The
-             * asset can be stored in a Android asset resource, in which
-             * case this value is to be prefixed with "asset://", or a
-             * file somewhere on the file system, in which case it should
-             * be prefixed with "file://".
-             */
-            "asset": "asset://response_1.json",
-
-            /**
-             * Describes the response delay metrics. If given, Atlantis
-             * will wait for this amount of milliseconds before serving
-             * this response. If also the "maxDelay" attribute is given,
-             * then Atlantis will wait a random amount of time between
-             * "delay" and "maxDelay" before serving this response.
-             */
-            "delay": 20,
-            "maxDelay": 25000,
 
             /**
              * Defines the headers to deliver along the served response.
@@ -128,6 +106,34 @@
             "headers": {
                 "my_key_1": "my_value_1",
                 "my_key_2": "my_value_2"
+            },
+
+            /**
+             * Defines the physical characteristics of the response.
+             * These values will mock the actual "server behavior" as
+             * in *how* the actual response bytes are delivered; how
+             * slow the server is, and in the future; how stable the
+             * connection is.
+             */
+            "settings": {
+                /**
+                 * Defines the number of bytes of the response body to
+                 * send before pausing as defined below. Defaults to
+                 * Long.MAX_VALUE.
+                 */
+                "throttleByteCount": 2400,
+
+                /**
+                 * Describes the response delay metrics. If given,
+                 * Atlantis will pause for this amount of milliseconds
+                 * before it continues serving the above stated amount
+                 * of bytes from the response body. If also the
+                 * "throttleMaxDelayMillis" attribute is given, then a
+                 * random amount of time between these two will be the
+                 * delay.
+                 */
+                "throttleMinDelayMillis": 100,
+                "throttleMaxDelayMillis": 2500
             }
         }]
     }]
