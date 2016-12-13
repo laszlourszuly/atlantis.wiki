@@ -77,12 +77,12 @@
         "responses": [{
 
             /**
-             * Defines the response code of the response
+             * Defines the response code of the response.
              */
             "code": 200,
 
             /**
-             * Defines the corresponding response phrase
+             * Defines the corresponding response phrase.
              */
             "phrase": "OK",
 
