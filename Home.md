@@ -27,7 +27,7 @@ Atlantis listens for requests targeting `http://localhost:8080`, hence, you some
 This way you don't have to add logic to test for the presence of Atlantis. The below code example would work, out-of-the-box, for both your standard configuration(s) and the `mock` build type:
 
 ```java
-    URL url = new URL(BuildConfig.BASE_URL +"/path/to/resource");
+    URL url = new URL(BuildConfig.BASE_URL + "/path/to/resource");
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
     ...
 ```
