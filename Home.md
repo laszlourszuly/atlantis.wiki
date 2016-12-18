@@ -94,7 +94,7 @@ atlantis.setRecordServedRequestsEnabled(true);
 // Perform your network requests as your app normally does,
 // maybe through Volley, or HttpURLConnection or any other
 // HTTP client.
-String urlString = String.format("%s/path/to/resource?id=%s", BuildConfig.BASE_URL, "123456");
+String urlString = BuildConfig.BASE_URL + "/path/to/resource?id=" + 123456;
 URL url = new URL(urlString);
 HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 connection.getResponseCode();
