@@ -11,6 +11,6 @@ slow network etc.
 
 * The sample application, which previously was included in this project, has found [a new home](https://github.com/echsylon/atlantis-demo) and is now using the `Atlantis Extra` layer instead.
 
-Check out the "Reference" section in the side bar for the technical documentation.
+Check out the "Reference" section in the side bar for the technical documentation, and the "HowTo" section for updated examples.
 
 Feel free to raise a ticket for any bugs, feature requests or just a topic you'd like to discuss.
