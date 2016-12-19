@@ -2,6 +2,8 @@
 
 There are some significant changes under the hood in this release;
 
+* The 2.0 branch is not compatible with the 1.0 branch API. The 1.0 branch will be maintained for some time, but only for bug fixes, hence, no 1.7.x version should be expected.
+
 * The third party local web server has been replaced with a custom implementation. This allows for much more control over *how* the mocked content is delivered. Soon we will see settings for simulating dropped connections,
 slow network etc.
 
