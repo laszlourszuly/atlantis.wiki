@@ -58,10 +58,10 @@ A minimal JSON configuration example could look something like this:
 The same example built in Java would look like this:
 ```java
 Configuration config = new Configuration.Builder()
-        .addRequest(new Request.Builder()
+        .addRequest(new MockRequest.Builder()
                 .setMethod("GET")
                 .setUrl("/path/to/resource\\?id=[0-9]+")
-                .addResponse(new Response.Builder()
+                .addResponse(new MockResponse.Builder()
                         .setBody("{\"key\": \"value\"}")
                         .setStatus(200, "OK")
                         .addHeader("Content-Type", "application/json")
