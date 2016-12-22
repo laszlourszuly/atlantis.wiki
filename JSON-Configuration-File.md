@@ -17,6 +17,24 @@
     "requestFilter": "com.myapp.atlantis.filters.MyRequestFilter",
 
     /**
+     * Enables means of configuring settings that will be applied to
+     * all responses. If a response re-defines a particular setting, then
+     * that setting will be honored instead. This configuration follows
+     * the exact same pattern as described in the response section below.
+     */
+    "defaultResponseSettings": {
+    },
+
+    /**
+     * Enables means of configuring headers that will be applied to all
+     * responses. If a response re-defines a particular header, then that
+     * header will be honored instead. This configuration follows the exact
+     * same pattern as described in the response section below.
+     */
+    "defaultResponseHeaders": {
+    },
+
+    /**
      * Lists a description of all requests that should be served with
      * mocked responses.
      */
@@ -115,6 +133,12 @@
              * connection is.
              */
             "settings": {
+                /**
+                 * Constrains whether redirects should be followed
+                 * automagically or not. Default is true.
+                 */
+                "followRedirects": true,
+
                 /**
                  * Defines the number of bytes of the response body to
                  * send before pausing as defined below. Defaults to
