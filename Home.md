@@ -85,6 +85,16 @@ Atlantis atlantis = new Atlantis(context, inputStream);
 atlantis.start();
 ```
 
+or
+
+```java
+// "getConfigurationObject()" would in this example produce
+// a configuration object, like shown above.
+Configuration config = getConfigurationObject();
+Atlantis atlantis = new Atlantis(context, config);
+atlantis.start();
+```
+
 #### Checking up on Atlantis
 If you need to verify which requests have been served by Atlantis (could be interesting in your automated test cases), you can do it like this:
 
