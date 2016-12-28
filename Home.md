@@ -101,13 +101,11 @@ If you need to verify which requests have been served by Atlantis (could be inte
 ```java
 atlantis.setRecordServedRequestsEnabled(true);
 
-// Perform your network requests as your app normally does,
-// maybe through Volley, or HttpURLConnection or any other
-// HTTP client.
-String urlString = BuildConfig.BASE_URL + "/path/to/resource?id=" + 123456;
-URL url = new URL(urlString);
-HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-connection.getResponseCode();
+// In this example "MyNetworkClient" would be your REST API
+// abstraction, used by your app when fetching stuff from
+// the internet.
+MyNetworkClient api = new MyNetworkClient();
+api.getResourceWithId(123456);
 
 // Stop capturing to prevent distorting your test data.
 // Note that Atlantis will keep the history stack until
