@@ -14,7 +14,15 @@
      * for your requests to mock, then you can implement the Request#Filter
      * interface and state your implementations fully qualified name here.
      */
-    "requestFilter": "com.myapp.atlantis.filters.MyRequestFilter",
+    "requestFilter": "com.myapp.atlantis.filter.MyRequestFilter",
+
+    /**
+     * Enables means of injecting custom token management logic to Atlantis.
+     * Token helpers must implement the Atlantis#TokenHelper interface.
+     * Atlantis itself doesn't define any token notation. That's up to the
+     * user to define and maintain.
+     */
+    "tokenHelper": "com.myapp.atlantis.token.MyTokenHelper",
 
     /**
      * Enables means of configuring settings that will be applied to
@@ -65,7 +73,7 @@
          * SerialResponseFilter - will deliver "the next response" from the
          *     defined responses for any given request.
          */
-        "responseFilter": "com.myapp.atlantis.filters.MyResponseFilter",
+        "responseFilter": "com.myapp.atlantis.filter.MyResponseFilter",
 
         /**
          * Describes any mandatory request headers. The default Request#Filter
@@ -137,14 +145,14 @@
                  * Constrains whether redirects should be followed
                  * automagically or not. Default is true.
                  */
-                "followRedirects": true,
+                "followRedirects": "true",
 
                 /**
                  * Defines the number of bytes of the response body to
                  * send before pausing as defined below. Defaults to
                  * Long.MAX_VALUE.
                  */
-                "throttleByteCount": 2400,
+                "throttleByteCount": "2400",
 
                 /**
                  * Describes the response delay metrics. If given,
@@ -155,8 +163,8 @@
                  * random amount of time between these two will be the
                  * delay.
                  */
-                "throttleMinDelayMillis": 100,
-                "throttleMaxDelayMillis": 2500
+                "throttleMinDelayMillis": "100",
+                "throttleMaxDelayMillis": "2500"
             }
         }]
     }]
