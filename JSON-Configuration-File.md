@@ -17,12 +17,24 @@
     "requestFilter": "com.myapp.atlantis.filter.MyRequestFilter",
 
     /**
-     * Enables means of injecting custom token management logic to Atlantis.
-     * Token helpers must implement the Atlantis#TokenHelper interface.
-     * Atlantis itself doesn't define any token notation. That's up to the
-     * user to define and maintain.
+     * Enables means of injecting custom token management logic to
+     * Atlantis. Token helpers must implement the Atlantis#TokenHelper
+     * interface. Atlantis itself doesn't define any token notation.
+     * That's up to the user to define and maintain.
      */
     "tokenHelper": "com.myapp.atlantis.token.MyTokenHelper",
+
+    /**
+     * Enables means of injecting custom request transformation logic to
+     * Atlantis. This feature is only interesting when having a fallback
+     * base URL defined (see above) and there is a need to change some
+     * values, e.g. a "Host" or "Location" header (consider the "Location"
+     * header example where the app will use the value for further requests,
+     * then the base URL of the header value needs to be changed from, say,
+     * "https://api.service.com/..." to "http://localhost:8080" in order to
+     * be able to serve mock responses for it as well).
+     */
+    "transformationHelper": "com.myapp.atlantis.transformation.MyTransformationHelper",
 
     /**
      * Enables means of configuring settings that will be applied to
