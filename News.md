@@ -1,6 +1,6 @@
 ## Version 2.3.0
 
-* Exposes a feature where you can tell Atlantis to skip real world responses (when recording such) that return with an HTTP error status. The added benefit is that your app is allowed to retry a request, if you have such features implemented. This skipping setting is applied to the Atlantis instance directly, not through a configuration you inject. It's reflected in the Atlantis Extra UI as well, allowing you to turn it on or off as your app is running.
+* Exposes a feature where you can tell Atlantis to skip real world responses (when recording such) that return with an HTTP error status. The added benefit is that your app is allowed to retry a request, if you have such features implemented. This skipping setting is applied to the Atlantis instance directly, not through a configuration you inject. It's reflected in the [Atlantis Extra](https://github.com/echsylon/atlantis-extra) UI as well, allowing you to turn it on or off as your app is running.
 
 * Fixes bug where multiple headers with the same key weren't propagated properly to the real world (when allowing to do so).
 
@@ -29,7 +29,7 @@
 ## Version 2.0.1
 
 * Bug fixes
-* Moves the [`Atlantis Extra`](https://github.com/echsylon/atlantis-extra) and [Atlantis Sample](https://github.com/echsylon/atlantis-demo) projects to repositories of their own.
+* Moves the [Atlantis Extra](https://github.com/echsylon/atlantis-extra) and [Atlantis Sample](https://github.com/echsylon/atlantis-demo) projects to repositories of their own.
 
 ## Version 2.0.0
 
