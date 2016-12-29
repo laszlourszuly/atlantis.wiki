@@ -47,9 +47,10 @@
 
     /**
      * Enables means of configuring headers that will be applied to all
-     * responses. If a response re-defines a particular header, then that
-     * header will be honored instead. This configuration follows the exact
-     * same pattern as described in the response section below.
+     * responses. If a mock response re-defines a particular header, then
+     * that header will be honored instead. This configuration follows the
+     * exact same patterns and rules as described in the mock response
+     * section below.
      */
     "defaultResponseHeaders": {
     },
@@ -88,12 +89,12 @@
         "responseFilter": "com.myapp.atlantis.filter.MyResponseFilter",
 
         /**
-         * Describes any mandatory request headers. The default Request#Filter
-         * will check for all headers listed here. Order is not matched, nor
-         * are regular expressions supported.
+         * Describes any mandatory request headers. By default Atlantis will
+         * check for all headers listed here. Order is not matched, nor are
+         * regular expressions supported.
          *
-         * Meanwhile a dictionary style is recommended, the headers can be
-         * expressed in two more ways:
+         * Meanwhile a dictionary (-ish) style is recommended, the headers
+         * can be expressed in two more ways:
          *
          * As a single string:
          * "headers": "key1:value1 \n key2:value2"
@@ -106,7 +107,12 @@
          */
         "headers": {
             "key_one": "value_one",
-            "key_two": "value_two"
+            "key_two": "value_two, value_three"
+            "key_four": [
+                "value_four",
+                "value_five",
+                "value_six"
+            ]
         },
 
         /**
