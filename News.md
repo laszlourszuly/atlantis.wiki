@@ -1,18 +1,44 @@
-##Version 2.0 has been released!
+## Version 2.3.0
 
-There are some significant changes under the hood in this release;
+* Exposes a feature where you can tell Atlantis to skip real world responses (when recording such) that return with an HTTP error status. The added benefit is that your app is allowed to retry a request, if you have such features implemented. This skipping setting is applied to the Atlantis instance directly, not through a configuration you inject. It's reflected in the Atlantis Extra UI as well, allowing you to turn it on or off as your app is running.
 
-* The 2.0 branch is not compatible with the 1.0 branch API. The 1.0 branch will be maintained for some time, but only for bug fixes, hence, no 1.7.x version should be expected.
+* Fixes bug where multiple headers with the same key weren't propagated properly to the real world (when allowing to do so).
 
-* The third party local web server has been replaced with a custom implementation. This allows for much more control over *how* the mocked content is delivered. Soon we will see settings for simulating dropped connections,
-slow network etc.
+## Version 2.2.0
 
-* Parts of the public API has changed. This is mainly a result of a clean-up effort.
+* Adds the `TokenHelper` feature. You can now define your own set of tokens and evaluate them runtime to serve even more dynamic mock content. Extra interesting when considering dates and times.
 
-* A helper layer - [`Atlantis Extra`](https://github.com/echsylon/atlantis-extra) - has been created, which takes responsibility for hosting a runtime environment for Atlantis. The practical meaning of this is that you no longer have to hold the `Atlantis` instance in a long living context, such a custom `Application` object or a `Service`. That is now taken care of for you.
+* Adds the `TransformationHelper` feature. This enables you to adjust data when a request is relayed to a real world server. Given your application you may want to switch the base URL of a `Location` header from "http://localhost:8080" to, say, "https://api.myservice.com" on the way out and vice versa when serving the recorded response.
 
-* The sample application, which previously was included in this project, has found [a new home](https://github.com/echsylon/atlantis-demo) and is now using the `Atlantis Extra` layer instead.
+* Exposes alternative constructors for the `Configuration`, `MockRequest` and `MockResponse` `Builder`s. You can now create a builder from an existing instance of the corresponding object and set alternative values to it. The `Builder` will then create a new instance with the copied values.
 
-Check out the "Reference" section in the side bar for the technical documentation, and the "HowTo" section for updated examples.
+## Version 2.1.1
 
-Feel free to raise a ticket for any bugs, feature requests or just a topic you'd like to discuss.
+* Fixes an internal JSON parsing bug.
+
+## Version 2.1.0
+
+* Exposes a setting controlling whether to follow redirects or not.
+* Exposes means of setting default headers and settings. These defaults will be applied to all mock responses. The added benefit is that you don't have to configure the same metrics over-and-over, for all responses but can do so once on a root level. A mock response configuration will always have precedence over defaults, however.
+* Fixes a content body write bug.
+
+## Version 2.0.2
+
+* Fixes a content body reading related bug.
+
+## Version 2.0.1
+
+* Bug fixes
+* Moves the [`Atlantis Extra`](https://github.com/echsylon/atlantis-extra) and [Atlantis Sample](https://github.com/echsylon/atlantis-demo) projects to repositories of their own.
+
+## Version 2.0.0
+
+This version marks the second heart-beat of the Atlantis project.
+
+* The backend of Atlantis has changed fundamentally. Previously Atlantis was relying on [NanoHttpd](https://github.com/NanoHttpd/nanohttpd), but is now using its own `ServerSocket` implementation. This may be seen as a bold move, but in the long run it offers more in-house control and enables features that simply weren't feasible to achieve with the old implementation.
+
+* The 2.0 branch is not compatible with the 1.0 branch API. The 1.0 branch will be maintained for some time, but only for reported bug fixes, hence, no 1.7.x version should be expected.
+
+## Older versions
+
+These are the dark ages. We don't talk about the dark ages. The really curious reader may check the commit or tag history for details.
