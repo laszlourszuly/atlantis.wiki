@@ -1,3 +1,15 @@
+## Version 2.3.3
+
+* Fixes `NullPointerException` crash when serving empty mock response body.
+
+## Version 2.3.2
+
+* Fixes mock response body parsing bug. Prior to this fix, the mock response "source" was wrongfully returned instead of the body.
+
+## Version 2.3.1
+
+* Fixes SettingsManager JSON parse bug
+
 ## Version 2.3.0
 
 * Exposes a feature where you can tell Atlantis to skip real world responses (when recording such) that return with an HTTP error status. The added benefit is that your app is allowed to retry a request, if you have such features implemented. This skipping setting is applied to the Atlantis instance directly, not through a configuration you inject. It's reflected in the [Atlantis Extra](https://github.com/echsylon/atlantis-extra) UI as well, allowing you to turn it on or off as your app is running.
