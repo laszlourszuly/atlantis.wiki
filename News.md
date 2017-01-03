@@ -1,3 +1,15 @@
+## Version 2.3.5
+
+* Fixes token helper bug. Prior to this version the configured mock request pattern (e.g. `url = "/path?id=.*"`) was passed to the token helper implementation rather than the actual intercepted request data (i.e. `url = "/path?id=1234"`)
+
+* Fixes a mock response body bug. The body content wasn't served properly (or at all).
+
+## Version 2.3.4
+
+* Fixes mock response header JSON parsing.
+
+* Allows omitting the "fallbackBaseUrl" JSON attribute. Prior to this fix Atlantis would crash if omitting said attribute. A known workaround would be to set an empty string value if no fallback behavior was desired.
+
 ## Version 2.3.3
 
 * Fixes `NullPointerException` crash when serving empty mock response body.
