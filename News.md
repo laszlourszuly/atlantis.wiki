@@ -1,6 +1,6 @@
 ## Version 2.3.5
 
-* Fixes token helper bug. Prior to this version the configured mock request pattern (e.g. `url = "/path?id=.*"`) was passed to the token helper implementation rather than the actual intercepted request data (i.e. `url = "/path?id=1234"`)
+* Fixes token helper bug. Prior to this version the configured mock request (e.g. `url = "/path?id=.*"`) was passed to the token helper implementation rather than the actual intercepted request (i.e. `url = "/path?id=1234"`)
 
 * Fixes a mock response body bug. The body content wasn't served properly (or at all).
 
