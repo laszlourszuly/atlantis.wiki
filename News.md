@@ -1,3 +1,13 @@
+## Version 2.3.11
+
+* Fixes a broken fallback flow. A response fetched from the real world and then "mockified" didn't have a proper content reader attached to it when it was passed to the `TokenHelper` and `TransformationHelper` implementations.
+
+* Fixes broken gzip content handling. In the beginning of time Atlantis was written to operate on JSON data only. In that effort content was internally handled as Strings. Later on Atlantis was refactored to operate on byte arrays, but at some code points there was still a few unfortunate `byte[]` <-> `String` back-and-forth conversions, which unintentionally distorted any encoded content.
+
+## Version 2.3.6
+
+* Fixes too eager Atlantis started state flags; Atlantis claimed to be up and running when it in fact wasn't really so at the time being.
+
 ## Version 2.3.5
 
 * Fixes token helper bug. Prior to this version the configured mock request (e.g. `url = "/path?id=.*"`) was passed to the token helper implementation rather than the actual intercepted request (i.e. `url = "/path?id=1234"`)
