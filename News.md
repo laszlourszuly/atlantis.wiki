@@ -1,3 +1,7 @@
+## Version 2.3.12
+
+* Fixes an occasional content reading crash bug. Atlantis crashed miserably when trying to read a content body shorter than 7 characters, but not any more.
+
 ## Version 2.3.11
 
 * Fixes a broken fallback flow. A response fetched from the real world and then "mockified" didn't have a proper content reader attached to it when it was passed to the `TokenHelper` and `TransformationHelper` implementations.
