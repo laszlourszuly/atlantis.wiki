@@ -1,3 +1,9 @@
+## Version 2.4.0
+
+* Expands the responsibilities of the `settings` infrastructure. It's now also responsible for holding any custom `TokenHelper`, `TransformationHelper`, `RequestFilter` and `ResponseFilter` definitions. Also the `fallbackBaseUrl` has moved in here.
+
+* Enables means to override any `settings` at a much finer granular level. You can now override the global `settings` at both request as well as response level by simply re-defining them in the settings object at the corresponding level.
+
 ## Version 2.3.12
 
 * Fixes an occasional content reading crash bug. Atlantis crashed miserably when trying to read a content body shorter than 7 characters, but not any more.
