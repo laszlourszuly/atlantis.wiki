@@ -4,8 +4,6 @@
      * Enables means of configuring settings that will be applied to
      * all requests and responses. If a request or response re-defines
      * a particular setting, then that setting will be honored instead.
-     * This attribute follows the exact same pattern as described for
-     * the response settings attribute below.
      */
     "settings": {
 
