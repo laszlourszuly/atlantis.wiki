@@ -1,42 +1,91 @@
 ```javascript
 {
     /**
-     * Enables means of injecting custom request validation logic to
-     * Atlantis. Would you like to have a different filtering behavior
-     * for your requests to mock, then you can implement the Request#Filter
-     * interface and state your implementations fully qualified name here.
-     */
-    "requestFilter": "com.myapp.atlantis.filter.MyRequestFilter",
-
-    /**
-     * Enables means of injecting custom token management logic to
-     * Atlantis. Token helpers must implement the Atlantis#TokenHelper
-     * interface. Atlantis itself doesn't define any token notation.
-     * That's up to the user to define and maintain.
-     */
-    "tokenHelper": "com.myapp.atlantis.token.MyTokenHelper",
-
-    /**
-     * Enables means of injecting custom request transformation logic to
-     * Atlantis. This feature is only interesting when having a fallback
-     * base URL defined (see response "settings" attribute) and there is
-     * a need to change some values, e.g. a "Host" or "Location" headers.
-     * Consider the "Location" header example where the app will use the
-     * header value for further requests, then the base URL of the header
-     * value also needs to be changed from "https://api.service.com/..."
-     * to "http://localhost:8080" in order to further serve mock responses
-     * for it as well.
-     */
-    "transformationHelper": "com.myapp.atlantis.transformation.MyTransformationHelper",
-
-    /**
      * Enables means of configuring settings that will be applied to
      * all requests and responses. If a request or response re-defines
      * a particular setting, then that setting will be honored instead.
      * This attribute follows the exact same pattern as described for
      * the response settings attribute below.
      */
-    "defaultSettings": {
+    "settings": {
+
+        /**
+         * Defines a base url for "real" resources. If this attribute is
+         * given Atlantis will try to request a real resource from the
+         * real world if a given request can't be found in the configuration.
+         */
+        "fallbackBaseUrl": "http://realurl.com",
+
+        /**
+         * Constrains whether redirects should be followed automagically
+         * or not. Default is true.
+         */
+        "followRedirects": "true",
+
+        /**
+         * Defines the number of bytes of the response body to send
+         * before pausing as defined below. Defaults to Long.MAX_VALUE.
+         */
+        "throttleByteCount": "2400",
+
+        /**
+         * Describes the response delay metrics. If given, Atlantis
+         * will pause for this amount of milliseconds before it continues
+         * serving the above stated amount of bytes from the response
+         * body. If also the "throttleMaxDelayMillis" attribute is
+         * given, then a random amount of time between these two will
+         * be the delay.
+         */
+        "throttleMinDelayMillis": "100",
+        "throttleMaxDelayMillis": "2500",
+
+        /**
+         * Enables means of injecting custom request validation logic
+         * to Atlantis. Would you like to have a different filtering
+         * behavior for your requests to mock, then you can implement
+         * the Request#Filter interface and state your implementations
+         * fully qualified name here. This setting is only honored by
+         * the Configuration object.
+         */
+        "requestFilter": "com.myapp.atlantis.filter.MyRequestFilter",
+
+        /**
+         * Enables means of injecting logic to pick a mocked response
+         * to serve. There are default implementations available to use
+         * in the "com.echsylon.atlantis.filter" package. If they don't
+         * meet the requirements one can write a custom implementation
+         * and state the canonical class name of that implementation here.
+         * 
+         * DefaultResponseFilter - will always deliver the first
+         *     response defined for any given request.
+         * RandomResponseFilter - will deliver a random response
+         *     from the defined responses for any given request.
+         * SerialResponseFilter - will deliver "the next response"
+         *     from the defined responses for any given request.
+         */
+        "responseFilter": "com.myapp.atlantis.filter.MyResponseFilter",
+
+        /**
+         * Enables means of injecting custom request transformation logic
+         * into Atlantis. This feature is only interesting when having a
+         * fallback base URL defined and there is a need to change some
+         * values, e.g. a "Host" or "Location" headers. Consider the
+         * "Location" header example where the app will use the header
+         * value for further requests, then the base URL of the "Location"
+         * header also needs to be changed from "https://api.service.com/..."
+         * to a matching "http://localhost:8080/..." in order to further
+         * serve mock responses for it as well.
+         */
+        "transformationHelper": "com.myapp.atlantis.transformation.MyTransformationHelper",
+
+        /**
+         * Enables means of injecting custom token management logic to
+         * Atlantis. Token helpers must implement the Atlantis#TokenHelper
+         * interface. It's up to the user to define and maintain a token
+         * notation as Atlantis itself doesn't define such.
+         */
+        "tokenHelper": "com.myapp.atlantis.token.MyTokenHelper"
+
     },
 
     /**
@@ -96,28 +145,11 @@
         },
 
         /**
-         * Enables means of configuring settings that will be applied to
-         * all responses for this request. If a response re-defines a
-         * particular setting, then that setting will be honored instead.
-         * This attribute follows the exact same pattern as described for
-         * the response settings attribute below.
+         * Enables means of overriding settings for this request and any
+         * response configurations it may hold.
          */
         "settings": {
         },
-
-        /**
-         * Enables means of injecting logic to pick a mocked response to
-         * serve. There are default implementations for this, available to
-         * use:
-         * 
-         * DefaultResponseFilter - will always deliver the first response
-         *     defined for any given request.
-         * RandomResponseFilter - will deliver a random response from the
-         *     defined responses for any given request.
-         * SerialResponseFilter - will deliver "the next response" from the
-         *     defined responses for any given request.
-         */
-        "responseFilter": "com.myapp.atlantis.filter.MyResponseFilter",
 
         /**
          * Lists all mock responses that can be served to the current request.
@@ -156,44 +188,10 @@
             },
 
             /**
-             * Defines the physical characteristics of the response.
-             * These values will mock the actual "server behavior" as
-             * in *how* the actual response bytes are delivered; how
-             * slow the server is, and in the future; how stable the
-             * connection is.
+             * Enables means of overriding settings for this response
+             * configuration.
              */
             "settings": {
-                /**
-                 * Defines a base url for "real" resources. If this attribute is
-                 * given Atlantis will try to request a real resource from the real
-                 * world if a given request can't be found in the configuration.
-                 */
-                "fallbackBaseUrl": "http://realurl.com",
-
-                /**
-                 * Constrains whether redirects should be followed
-                 * automagically or not. Default is true.
-                 */
-                "followRedirects": "true",
-
-                /**
-                 * Defines the number of bytes of the response body to
-                 * send before pausing as defined below. Defaults to
-                 * Long.MAX_VALUE.
-                 */
-                "throttleByteCount": "2400",
-
-                /**
-                 * Describes the response delay metrics. If given,
-                 * Atlantis will pause for this amount of milliseconds
-                 * before it continues serving the above stated amount
-                 * of bytes from the response body. If also the
-                 * "throttleMaxDelayMillis" attribute is given, then a
-                 * random amount of time between these two will be the
-                 * delay.
-                 */
-                "throttleMinDelayMillis": "100",
-                "throttleMaxDelayMillis": "2500"
             }
         }]
     }]
