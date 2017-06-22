@@ -1,5 +1,9 @@
 ## Version 2.4.0
 
+* Fixes an internal settings merge issue.
+ 
+## Version 2.4.0
+
 * Expands the responsibilities of the `settings` infrastructure. It's now also responsible for holding any custom `TokenHelper`, `TransformationHelper`, `RequestFilter` and `ResponseFilter` definitions. Also the `fallbackBaseUrl` has moved in here.
 
 * Enables means to override any `settings` at a much finer granular level. You can now override the global `settings` at both request as well as response level by simply re-defining them in the settings object at the corresponding level.
