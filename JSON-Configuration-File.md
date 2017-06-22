@@ -1,14 +1,6 @@
 ```javascript
 {
     /**
-     * Defines a base url for "real" resources. If this attribute is
-     * given Atlantis will try to request a real resource from the real
-     * world if a given request can't be found in the configuration.
-     * This is an incubation feature. Use with caution.
-     */
-    "fallbackBaseUrl": "http://realurl.com",
-
-    /**
      * Enables means of injecting custom request validation logic to
      * Atlantis. Would you like to have a different filtering behavior
      * for your requests to mock, then you can implement the Request#Filter
@@ -27,30 +19,32 @@
     /**
      * Enables means of injecting custom request transformation logic to
      * Atlantis. This feature is only interesting when having a fallback
-     * base URL defined (see above) and there is a need to change some
-     * values, e.g. a "Host" or "Location" header (consider the "Location"
-     * header example where the app will use the value for further requests,
-     * then the base URL of the header value needs to be changed from, say,
-     * "https://api.service.com/..." to "http://localhost:8080" in order to
-     * be able to serve mock responses for it as well).
+     * base URL defined (see response "settings" attribute) and there is
+     * a need to change some values, e.g. a "Host" or "Location" headers.
+     * Consider the "Location" header example where the app will use the
+     * header value for further requests, then the base URL of the header
+     * value also needs to be changed from "https://api.service.com/..."
+     * to "http://localhost:8080" in order to further serve mock responses
+     * for it as well.
      */
     "transformationHelper": "com.myapp.atlantis.transformation.MyTransformationHelper",
 
     /**
      * Enables means of configuring settings that will be applied to
-     * all responses. If a response re-defines a particular setting, then
-     * that setting will be honored instead. This configuration follows
-     * the exact same pattern as described in the response section below.
+     * all requests and responses. If a request or response re-defines
+     * a particular setting, then that setting will be honored instead.
+     * This attribute follows the exact same pattern as described for
+     * the response settings attribute below.
      */
-    "defaultResponseSettings": {
+    "defaultSettings": {
     },
 
     /**
      * Enables means of configuring headers that will be applied to all
      * responses. If a mock response re-defines a particular header, then
      * that header will be honored instead. This configuration follows the
-     * exact same patterns and rules as described in the mock response
-     * section below.
+     * exact same patterns and rules as described for the response headers
+     * attribute below.
      */
     "defaultResponseHeaders": {
     },
@@ -73,20 +67,6 @@
          * the method when searching for requests to serve mocked content.
          */
         "method": "GET",
-
-        /**
-         * Enables means of injecting logic to pick a mocked response to
-         * serve. There are default implementations for this, available to
-         * use:
-         * 
-         * DefaultResponseFilter - will always deliver the first response
-         *     defined for any given request.
-         * RandomResponseFilter - will deliver a random response from the
-         *     defined responses for any given request.
-         * SerialResponseFilter - will deliver "the next response" from the
-         *     defined responses for any given request.
-         */
-        "responseFilter": "com.myapp.atlantis.filter.MyResponseFilter",
 
         /**
          * Describes any mandatory request headers. By default Atlantis will
@@ -114,6 +94,30 @@
                 "value_six"
             ]
         },
+
+        /**
+         * Enables means of configuring settings that will be applied to
+         * all responses for this request. If a response re-defines a
+         * particular setting, then that setting will be honored instead.
+         * This attribute follows the exact same pattern as described for
+         * the response settings attribute below.
+         */
+        "settings": {
+        },
+
+        /**
+         * Enables means of injecting logic to pick a mocked response to
+         * serve. There are default implementations for this, available to
+         * use:
+         * 
+         * DefaultResponseFilter - will always deliver the first response
+         *     defined for any given request.
+         * RandomResponseFilter - will deliver a random response from the
+         *     defined responses for any given request.
+         * SerialResponseFilter - will deliver "the next response" from the
+         *     defined responses for any given request.
+         */
+        "responseFilter": "com.myapp.atlantis.filter.MyResponseFilter",
 
         /**
          * Lists all mock responses that can be served to the current request.
@@ -159,6 +163,13 @@
              * connection is.
              */
             "settings": {
+                /**
+                 * Defines a base url for "real" resources. If this attribute is
+                 * given Atlantis will try to request a real resource from the real
+                 * world if a given request can't be found in the configuration.
+                 */
+                "fallbackBaseUrl": "http://realurl.com",
+
                 /**
                  * Constrains whether redirects should be followed
                  * automagically or not. Default is true.
